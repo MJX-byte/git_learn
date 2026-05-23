@@ -1,0 +1,40 @@
+# 带摘要搜索（默认）
+python information_search_work_1.py search machine learning
+
+# 开启查询扩展
+python information_search_work_1.py search neural --expand
+
+# 关闭摘要
+python information_search_work_1.py search deep learning --no-summary
+
+# 交互模式新命令
+>>> search information retrieval --expand
+>>> search machine learning --no-summary --save
+
+
+# 1. 索引
+python information_search_work_1.py index /path/to/report.txt
+
+***索引多个文件：
+python information_search_work_1.py index 文件1.txt 文件2.txt 文件3.txt
+
+# 2. 查看索引状态（确认文档已入库）
+python information_search_work_1.py stats
+
+# 3. 检索
+python information_search_work_1.py search 人工智能 深度学习
+
+# 搜索单个词
+python information_search_work_1.py search 关键词
+
+# 搜索多个词（AND模式，文档必须同时包含所有词）
+python information_search_work_1.py search 词1 词2
+
+# OR模式（包含任意一个词即可）
+python information_search_work_1.py search 词1 词2 --mode OR
+
+# 开启查询扩展（自动扩展相关词）Í›
+python information_search_work_1.py search 关键词 --expand
+
+# 保存结果到文件
+python information_search_work_1.py search 关键词 --save
